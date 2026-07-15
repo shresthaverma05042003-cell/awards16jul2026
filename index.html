@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Current Affairs VVIP Test</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    color:#2c3e50;
+}
+
+.question{
+    margin-bottom:25px;
+    padding:15px;
+    border-left:5px solid #3498db;
+    background:#fafafa;
+    position: relative;
+    border-radius: 0 5px 5px 0;
+}
+
+.question p{
+    font-weight:bold;
+}
+
+.options label{
+    display:block;
+    margin:6px 0;
+    cursor:pointer;
+    padding:6px;
+    border-radius:4px;
+    transition: background 0.2s;
+}
+
+.options label:hover {
+    background: #f0f0f0;
+}
+
+button{
+    display:block;
+    margin:30px auto;
+    padding:12px 30px;
+    font-size:18px;
+    border:none;
+    background:#27ae60;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#219150;
+}
+
+#result{
+    margin-top:30px;
+    padding:20px;
+    background:#eef9ee;
+    border:1px solid #27ae60;
+    display:none;
+}
+
+.correct{
+    color:green;
+    font-weight:bold;
+}
+
+.wrong{
+    color:red;
+    font-weight:bold;
+}
+
+.instant-feedback {
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 15px;
+}
+</style>
+</head>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+<script>
+  window.addEventListener("load", function () {
+      alert("this website is owned by shresth3125");
+  });
+</script>
+
+<body>
+
+<div class="container">
+
+<h1>Current Affairs VVIP Test</h1>
+
+<form id="quizForm"></form>
+
+<div class="rainbow-button-wrapper">
+  <button type="button" id="submitBtn" onclick="submitQuiz()">
+      🚀 Want to Submit Test Samridhi? Click here 
+  </button>
+</div>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+const masterQuestions = [
+{
+q:"Who won the 2025 Sahitya Akademi Award for Hindi literature for the memoir Jeete Jee Allahabad?",
+type:"single",
+options:["A. Gagan Gill","B. Mamta Kalia","C. Surya Bala","D. Maitreyi Pushpa"],
+answer:"B. Mamta Kalia"
+},
+{
+q:"Gagan Gill was conferred the Sahitya Akademi Award 2024 in Hindi for which poetry collection?",
+type:"single",
+options:["A. Phir Ugna","B. Ek Batey Barah","C. Main Jab Tak Aai Bahar","D. Kaun Des Ko Vasi"],
+answer:"C. Main Jab Tak Aai Bahar"
+},
+{
+q:"Dr. Mahendra Jha won the 2025 Sahitya Akademi Award for the Maithili memoir titled:",
+type:"single",
+options:["A. Prabandh Sangrah","B. Dhatri Paat San Gaam","C. Chukka","D. Banaras Ma Hum"],
+answer:"B. Dhatri Paat San Gaam"
+},
+{
+q:"Who won the Sahitya Akademi Award 2024 for Maithili language for the work Prabandh Sangrah?",
+type:"single",
+options:["A. Mahendra Malangia","B. Dr. Mahendra Jha","C. Munni Kamat","D. Neha Jha Mani"],
+answer:"A. Mahendra Malangia"
+},
+{
+q:"For which novel was Navtej Sarna awarded the Sahitya Akademi Award 2025 in English?",
+type:"single",
+options:["A. Spirit Nights","B. The Golden Road","C. Crimson Spring","D. Flesh"],
+answer:"C. Crimson Spring"
+},
+{
+q:"Who received the Sahitya Akademi Award 2024 in English for the novel Spirit Nights?",
+type:"single",
+options:["A. Navtej Sarna","B. Arundhati Roy","C. Easterine Kire","D. Namita Gokhale"],
+answer:"C. Easterine Kire"
+},
+{
+q:"Who won the Sahitya Akademi Bal Puraskar 2025 in Hindi for the short stories collection Ek Batey Barah?",
+type:"single",
+options:["A. Parvati Tirkey","B. Sushil Shukla","C. Munni Kamat","D. Pintu Prasad"],
+answer:"B. Sushil Shukla"
+},
+{
+q:"Parvati Tirkey won the Sahitya Akademi Yuva Puraskar 2025 in Hindi for which poetry collection?",
+type:"single",
+options:["A. Main Jab Tak Aai Bahar","B. Phir Ugna","C. Banaras Ma Hum","D. Chukka"],
+answer:"B. Phir Ugna"
+},
+{
+q:"Consider the statement: 'The Sahitya Akademi Bal Sahitya Puraskar and Yuva Puraskar were given for a total of X and Y languages respectively.' Identify X and Y based on the 2025 announcement:",
+type:"single",
+options:["A. 24 and 24","B. 23 and 24","C. 24 and 23","D. 22 and 23"],
+answer:"C. 24 and 23"
+},
+{
+q:"Who won the International Booker Prize 2026 for the book Taiwan Travelogue?",
+type:"single",
+options:["A. Banu Mushtaq","B. Yang Shuang Zi","C. Lin King","D. Deepa Bhasthi"],
+answer:"B. Yang Shuang Zi"
+},
+{
+q:"Who translated the 2026 International Booker Prize-winning book Taiwan Travelogue into English?",
+type:"single",
+options:["A. Deepa Bhasthi","B. Geetanjali Shree","C. Lin King","D. Yang Shuang Zi"],
+answer:"C. Lin King"
+},
+{
+q:"What historical milestone did Taiwan Travelogue achieve at the International Booker Prize 2026?",
+type:"single",
+options:["A. First book originally written in Taiwanese Hokkien to win","B. First book originally written in Mandarin Chinese to win","C. First Asian novel to be nominated","D. Shortest novel ever to win the prize"],
+answer:"B. First book originally written in Mandarin Chinese to win"
+},
+{
+q:"Banu Mushtaq won the International Booker Prize 2025 for which Kannada story collection?",
+type:"single",
+options:["A. Heart Lamp","B. Once Elephants Lived Here","C. The Tale of Hara and Parvati","D. Flesh"],
+answer:"A. Heart Lamp"
+},
+{
+q:"Who translated Banu Mushtaq's Heart Lamp for the International Booker Prize 2025?",
+type:"single",
+options:["A. Lin King","B. Deepa Bhasthi","C. Geetanjali Shree","D. Mamta G. Sagar"],
+answer:"B. Deepa Bhasthi"
+},
+{
+q:"What was the historic significance of Heart Lamp at the International Booker Prize 2025?",
+type:"single",
+options:["A. First translated work from South Asia to win","B. First Kannada work selected for the prize","C. First short story collection to ever win","D. Written by the youngest winner in history"],
+answer:"B. First Kannada work selected for the prize"
+},
+{
+q:"Who won the Booker Prize 2025 for the work titled Flesh?",
+type:"single",
+options:["A. Samantha Harvey","B. David Szalay","C. William Dalrymple","D. Sunil Amrith"],
+answer:"B. David Szalay"
+},
+{
+q:"David Szalay made history at the Booker Prize 2025 by becoming the first author of which nationality/heritage to win?",
+type:"single",
+options:["A. British-Indian","B. Hungarian-British","C. Taiwanese-British","D. British-American"],
+answer:"B. Hungarian-British"
+},
+{
+q:"Samantha Harvey won the Booker Prize 2024 for her novel ORBITAL. What is the central subject of this work?",
+type:"single",
+options:["A. The environmental history of Earth","B. The lives of six astronauts on the ISS","C. A deep dive into ancient maritime trade","D. A modern adaptation of epic mythologies"],
+answer:"B. The lives of six astronauts on the ISS"
+},
+{
+q:"Who was named the recipient of the 35th Saraswati Samman 2025?",
+type:"single",
+options:["A. Surya Bala","B. Ramkumar Mukhopadhyay","C. Maitreyi Pushpa","D. Vinod Kumar Shukla"],
+answer:"B. Ramkumar Mukhopadhyay"
+},
+{
+q:"Ramkumar Mukhopadhyay received the 35th Saraswati Samman 2025 for which Bengali novel?",
+type:"single",
+options:["A. Kaun Des Ko Vasi","B. The Tale of Hara and Parvati","C. Mother Mary Comes to Me","D. Once Elephants Lived Here"],
+answer:"B. The Tale of Hara and Parvati"
+},
+{
+q:"Hindi writer Surya Bala was conferred the 34th Vyas Samman 2024 for which literary work?",
+type:"single",
+options:["A. Jeete Jee Allahabad","B. Kaun Des Ko Vasi: Venu ki Dairy","C. Main Jab Tak Aai Bahar","D. Prabandh Sangrah"],
+answer:"B. Kaun Des Ko Vasi: Venu ki Dairy"
+},
+{
+q:"Who received the 60th Jnanpith Award 2025, becoming the first writer from Tamil Nadu to receive this honour?",
+type:"single",
+options:["A. Vinod Kumar Shukla","B. Ilaiyaraaja","C. R. Vairamuthu","D. S.K.M. Maeilanandhan"],
+answer:"C. R. Vairamuthu"
+},
+{
+q:"Vinod Kumar Shukla, the first writer from Chhattisgarh to receive the honour, won which edition of the Jnanpith Award?",
+type:"single",
+options:["A. 58th Jnanpith Award 2023","B. 59th Jnanpith Award 2024","C. 60th Jnanpith Award 2025","D. 61st Jnanpith Award 2026"],
+answer:"B. 59th Jnanpith Award 2024"
+},
+{
+q:"Who won the Pritzker Prize 2025 in the field of Architecture?",
+type:"single",
+options:["A. Yang Shuang Zi","B. Liu Jiakun","C. Thota Tharani","D. Gerd Faltings"],
+answer:"B. Liu Jiakun"
+},
+{
+q:"Which journalists were awarded the Pulitzer Prize 2026 in Journalism?",
+type:"single",
+options:["A. Natalie Obiko Pearson, Anand R.K. & Suparna Sharma","B. Carol Guzy, Anand R.K. & Sayani Gupta","C. Safina Husain, Natalie Obiko Pearson & Anand R.K.","D. Carol Guzy, Natalie Obiko Pearson & Suparna Sharma"],
+answer:"A. Natalie Obiko Pearson, Anand R.K. & Suparna Sharma"
+},
+{
+q:"Natalie Obiko Pearson (Bloomberg) along with Anand R.K. & Suparna Sharma won the Pulitzer Prize 2026 for which project?",
+type:"single",
+options:["A. project trAPPed","B. Equal Partner, Lasting Peace","C. Separation by ICE","D. The Burning Earth"],
+answer:"A. project trAPPed"
+},
+{
+q:"Arundhati Roy’s memoir Mother Mary Comes to Me was awarded which prestigious international prize in 2025?",
+type:"single",
+options:["A. British Academy Book Prize","B. USA National Book Critics Circle Award","C. Marc Lynton History Prize","D. International Booker Prize"],
+answer:"B. USA National Book Critics Circle Award"
+},
+{
+q:"Which Hindi fiction writer was conferred the IFFCO Sahitya Samman 2025 for her writing on rural life?",
+type:"single",
+options:["A. Surya Bala","B. Mamta Kalia","C. Maitreyi Pushpa","D. Varsha Deshpande"],
+answer:"C. Maitreyi Pushpa"
+},
+{
+q:"Who was honoured with the Bharatendu Harishchandra Lifetime Achievement Award 2026?",
+type:"single",
+options:["A. Namita Gokhale","B. Arundhati Roy","C. Asha Parekh","D. Sayani Gupta"],
+answer:"A. Namita Gokhale"
+},
+{
+q:"William Dalrymple was honoured with the Marc Lynton History Prize 2026 for which historical work?",
+type:"single",
+options:["A. The Burning Earth","B. The Golden Road: How Ancient India Transformed the World","C. Crimson Spring","D. Once Elephants Lived Here"],
+answer:"B. The Golden Road: How Ancient India Transformed the World"
+},
+{
+q:"How many teachers were honoured nationwide with the National Teacher Award 2025?",
+type:"single",
+options:["A. 42","B. 45","C. 47","D. 30"],
+answer:"B. 45"
+},
+{
+q:"Who are the three recipients of the National Teacher Award 2025 from Bihar?",
+type:"single",
+options:["A. Kumari Nidhi, Dilip Kumar, Ranjan Kumar","B. Kumari Nidhi, Dilip Kumar, Pramod Kumar","C. Pramod Kumar, Dilip Kumar, Pintu Prasad","D. Kumari Nidhi, Pramod Kumar, Ranjan Kumar"],
+answer:"B. Kumari Nidhi, Dilip Kumar, Pramod Kumar"
+},
+{
+q:"Geetanjali Shree won the British PEN Translate Award for the English translation of which book?",
+type:"single",
+options:["A. Heart Lamp","B. Once Elephants Lived Here","C. Bakri","D. Desi Oon"],
+answer:"B. Once Elephants Lived Here"
+},
+{
+q:"Who was selected for the Indira Gandhi Prize for Peace, Disarmament and Development 2025?",
+type:"single",
+options:["A. Narendra Modi","B. Graça Machel","C. Maria Corina Machado","D. Kailash Satyarthi"],
+answer:"B. Graça Machel"
+},
+{
+q:"Prime Minister Narendra Modi was conferred the Dr. Martin Luther King Jr. Global Peace Award for his efforts towards:",
+type:"single",
+options:["A. Global climate action advocacy","B. Upliftment of minorities in the United States","C. Biological nitrogen fixation and food security","D. Brokering peace agreements in South Asia"],
+answer:"B. Upliftment of minorities in the United States"
+},
+{
+q:"Who was honoured with the 12th Vishwa Hindi Samman?",
+type:"single",
+options:["A. Dr. Usha Thakur","B. Dr. Mahendra Jha","C. Dr. Anil Sulabh","D. Surya Bala"],
+answer:"A. Dr. Usha Thakur"
+},
+{
+q:"Kannada poet Mamta G. Sagar was awarded which recognition by WOW?",
+type:"single",
+options:["A. Saraswati Samman","B. Vishwa Sahitya Puraskar","C. British PEN Translate Award","D. Sahitya Akademi Fellowship"],
+answer:"B. Vishwa Sahitya Puraskar"
+},
+{
+q:"Who was awarded the Sahitya Akademi Fellowship, the highest literary honour given by the institution?",
+type:"single",
+options:["A. William Dalrymple","B. Ruskin Bond","C. Namita Gokhale","D. R. Vairamuthu"],
+answer:"B. Ruskin Bond"
+},
+{
+q:"How many total awards were distributed in 2024 by the Union Ministry of Youth Affairs and Sports?",
+type:"single",
+options:["A. 45","B. 47","C. 32","D. 20"],
+answer:"B. 47"
+},
+{
+q:"What is the prize money awarded to the recipients of the Major Dhyan Chand Khel Ratna Award?",
+type:"single",
+options:["A. ₹15 lakh","B. ₹20 lakh","C. ₹25 lakh","D. ₹10 lakh"],
+answer:"C. ₹25 lakh"
+},
+{
+q:"Which of the following athletes did NOT receive the Major Dhyan Chand Khel Ratna Award in 2024?",
+type:"single",
+options:["A. D. Gukesh (Chess)","B. Harmanpreet Singh (Hockey)","C. Manu Bhaker (Shooting)","D. Aman Sehrawat (Wrestling)"],
+answer:"D. Aman Sehrawat (Wrestling)"
+},
+{
+q:"How many players were honoured with the Arjuna Award in 2024?",
+type:"single",
+options:["A. 47","B. 32","C. 25","D. 22"],
+answer:"B. 32"
+},
+{
+q:"What is the cash prize given for the Arjuna Award?",
+type:"single",
+options:["A. ₹25 lakh","B. ₹15 lakh","C. ₹10 lakh","D. ₹50 lakh"],
+answer:"B. ₹15 lakh"
+},
+{
+q:"Which pair of shooters received the Arjuna Award in 2024?",
+type:"single",
+options:["A. Subhash Rana and Deepali Deshpande","B. Swapnil Suresh Kusale and Sarabjot Singh","C. Manu Bhaker and Sarabjot Singh","D. Swapnil Suresh Kusale and Subhash Rana"],
+answer:"B. Swapnil Suresh Kusale and Sarabjot Singh"
+},
+{
+q:"Abhay Singh, who was honoured with the Arjuna Award in 2024, plays which sport?",
+type:"single",
+options:["A. Wrestling","B. Squash","C. Swimming","D. Chess"],
+answer:"B. Squash"
+},
+{
+q:"Sajan Prakash was conferred the Arjuna Award 2024 for his excellence in which discipline?",
+type:"single",
+options:["A. Para-athletics","B. Swimming","C. Hockey","D. Squash"],
+answer:"B. Swimming"
+},
+{
+q:"Who received the Arjuna Award 2024 in the field of Wrestling?",
+type:"single",
+options:["A. Aman Sehrawat","B. Abhay Singh","C. Praveen Kumar","D. Sandeep Sangwan"],
+answer:"A. Aman Sehrawat"
+},
+{
+q:"Who were the recipients of the Dronacharya Award 2024 in the 'Lifetime' category?",
+type:"single",
+options:["A. Subhash Rana (Para-Shooting) & Deepali Deshpande (Shooting)","B. S. Murlidharan (Badminton) & Armando Agnelo Colaco (Football)","C. Sandeep Sangwan (Hockey) & S. Murlidharan (Badminton)","D. Armando Agnelo Colaco (Football) & Deepali Deshpande (Shooting)"],
+answer:"B. S. Murlidharan (Badminton) & Armando Agnelo Colaco (Football)"
+},
+{
+q:"Which of the following coaches was NOT a recipient of the Dronacharya Award 2024 under the 'Regular' category?",
+type:"single",
+options:["A. Subhash Rana","B. Deepali Deshpande","C. Sandeep Sangwan","D. Armando Agnelo Colaco"],
+answer:"D. Armando Agnelo Colaco"
+},
+{
+q:"What are the prize allocations for the Lifetime and Regular categories of the Dronacharya Award respectively?",
+type:"single",
+options:["A. ₹25 lakh and ₹15 lakh","B. ₹15 lakh and ₹10 lakh","C. ₹10 lakh and ₹15 lakh","D. ₹15 lakh and ₹15 lakh"],
+answer:"B. ₹15 lakh and ₹10 lakh"
+},
+{
+q:"In which year were the Padma Awards instituted/first awarded?",
+type:"single",
+options:["A. 1950","B. 1954","C. 1947","D. 1956"],
+answer:"B. 1954"
+},
+{
+q:"What is the total number of Padma Awards announced in 2026?",
+type:"single",
+options:["A. 113","B. 128","C. 131","D. 141"],
+answer:"C. 131"
+},
+{
+q:"What is the distribution breakdown of Padma Vibhushan, Padma Bhushan, and Padma Shri awards in 2026?",
+type:"single",
+options:["A. 6 Padma Vibhushan, 16 Padma Bhushan, 109 Padma Shri","B. 5 Padma Vibhushan, 13 Padma Bhushan, 113 Padma Shri","C. 7 Padma Vibhushan, 19 Padma Bhushan, 105 Padma Shri","D. 5 Padma Vibhushan, 15 Padma Bhushan, 111 Padma Shri"],
+answer:"B. 5 Padma Vibhushan, 13 Padma Bhushan, 113 Padma Shri"
+},
+{
+q:"The 2026 Padma Awards include how many women, foreigners/NRIs, and posthumous recipients respectively?",
+type:"single",
+options:["A. 19 women, 6 foreigners/NRIs, 16 posthumous","B. 16 women, 6 foreigners/NRIs, 19 posthumous","C. 19 women, 5 foreigners/NRIs, 13 posthumous","D. 22 women, 8 foreigners/NRIs, 16 posthumous"],
+answer:"A. 19 women, 6 foreigners/NRIs, 16 posthumous"
+},
+{
+q:"Famous actor Shri Dharmendra Singh Deol was awarded the Padma Vibhushan (Posthumous) 2026 in which field?",
+type:"single",
+options:["A. Public Affairs","B. Art","C. Literature & Education","D. Social Work"],
+answer:"B. Art"
+},
+{
+q:"Shri K.T. Thomas received the Padma Vibhushan 2026 for his contributions to Public Affairs. Which state does he belong to?",
+type:"single",
+options:["A. Tamil Nadu","B. Kerala","C. Maharashtra","D. Karnataka"],
+answer:"B. Kerala"
+},
+{
+q:"Ms. N. Rajam was honoured with the Padma Vibhushan 2026 in the Art category from which state?",
+type:"single",
+options:["A. Maharashtra","B. Tamil Nadu","C. Uttar Pradesh","D. Kerala"],
+answer:"C. Uttar Pradesh"
+},
+{
+q:"Shri P. Narayanan was awarded the Padma Vibhushan 2026 in which specific field?",
+type:"single",
+options:["A. Public Affairs","B. Science & Engineering","C. Literature & Education","D. Medicine"],
+answer:"C. Literature & Education"
+},
+{
+q:"Shri V.S. Achuthanandhan was posthumously awarded the Padma Vibhushan 2026 from which state?",
+type:"single",
+options:["A. Kerala","B. Tamil Nadu","C. Andhra Pradesh","D. Karnataka"],
+answer:"A. Kerala"
+},
+{
+q:"Match the Padma Bhushan 2026 recipient Ms. Alka Yagnik with her field and state:",
+type:"single",
+options:["A. Art, West Bengal","B. Art, Maharashtra","C. Public Affairs, Maharashtra","D. Trade & Industry, Delhi"],
+answer:"B. Art, Maharashtra"
+},
+{
+q:"Shri Bhagat Singh Koshyari was awarded the Padma Bhushan 2026 in the field of Public Affairs. Which state does he represent?",
+type:"single",
+options:["A. Maharashtra","B. Delhi","C. Uttarakhand","D. Jharkhand"],
+answer:"C. Uttarakhand"
+},
+{
+q:"Shri Kallipatti Ramasamy Palaniswamy was awarded the Padma Bhushan 2026 in which category?",
+type:"single",
+options:["A. Art","B. Social Work","C. Trade & Industry","D. Medicine"],
+answer:"D. Medicine"
+},
+{
+q:"Renowned actor Mr. Mammootty received the Padma Bhushan 2026 for his contributions to Art from which state?",
+type:"single",
+options:["A. Tamil Nadu","B. Kerala","C. Karnataka","D. Andhra Pradesh"],
+answer:"B. Kerala"
+},
+{
+q:"Dr. Nori Dattatreyadu, awarded the Padma Bhushan 2026 for Medicine, belongs to which country?",
+type:"single",
+options:["A. UK","B. USA","C. Canada","D. France"],
+answer:"B. USA"
+},
+{
+q:"Shri Piyush Pandey was posthumously awarded the Padma Bhushan 2026 in which field?",
+type:"single",
+options:["A. Public Affairs","B. Trade & Industry","C. Art","D. Social Work"],
+answer:"C. Art"
+},
+{
+q:"Shri S.K.M. Maeilanandhan received the Padma Bhushan 2026 for his distinguished contribution to:",
+type:"single",
+options:["A. Trade & Industry","B. Social Work","C. Medicine","D. Art"],
+answer:"B. Social Work"
+},
+{
+q:"Shri Shatavadhani R. Ganesh was conferred the Padma Bhushan 2026 in the field of Art from which state?",
+type:"single",
+options:["A. Kerala","B. Tamil Nadu","C. Karnataka","D. Andhra Pradesh"],
+answer:"C. Karnataka"
+},
+{
+q:"Shri Shibu Soren was posthumously awarded the Padma Bhushan 2026 for Public Affairs. Which state is he associated with?",
+type:"single",
+options:["A. Bihar","B. Odisha","C. Jharkhand","D. Chhattisgarh"],
+answer:"C. Jharkhand"
+},
+{
+q:"Mr. Uday Kotak was awarded the Padma Bhushan 2026 in which category?",
+type:"single",
+options:["A. Public Affairs","B. Trade & Industry","C. Social Work","D. Science & Engineering"],
+answer:"B. Trade & Industry"
+},
+{
+q:"Shri V.K. Malhotra, who was posthumously awarded the Padma Bhushan 2026 for Public Affairs, represents which state/UT?",
+type:"single",
+options:["A. Uttarakhand","B. Delhi","C. Punjab","D. Maharashtra"],
+answer:"B. Delhi"
+},
+{
+q:"Shri Vellappally Natesan received the Padma Bhushan 2026 under which category?",
+type:"single",
+options:["A. Social Work","B. Public Affairs","C. Art","D. Literature & Education"],
+answer:"B. Public Affairs"
+},
+{
+q:"Mr. Vijay Amritraj was awarded the Padma Bhushan 2026 in the field of Sport. Which country is listed alongside his name?",
+type:"single",
+options:["A. India","B. UK","C. USA","D. Australia"],
+answer:"C. USA"
+},
+{
+q:"How many individuals from Bihar were announced to be honoured with the Padma Shri award on the eve of the 76th Republic Day?",
+type:"single",
+options:["A. Two","B. Three","C. Four","D. Five"],
+answer:"B. Three"
+},
+{
+q:"Which of the following selections accurately represents the areas of work for the three Padma Shri winners from Bihar?",
+type:"single",
+options:["A. Two in Science & Engineering, One in Social Work","B. Two in Art, One in Science & Engineering","C. One in Art, One in Medicine, One in Literature","D. Two in Agriculture, One in Art"],
+answer:"B. Two in Art, One in Science & Engineering"
+},
+{
+q:"Who among the following from Bihar received the Padma Shri award posthumously for his contribution to art?",
+type:"single",
+options:["A. Bharat Singh Bharti","B. Gopalji Trivedi","C. Late Vishwa Bandhu","D. Sanjeev Bhushan"],
+answer:"C. Late Vishwa Bandhu"
+},
+{
+q:"Shri Bharat Singh Bharti, selected for the Padma Shri award, belongs to which village in the Bhojpur district of Bihar?",
+type:"single",
+options:["A. Matlupur","B. Kabela","C. Noneur","D. Lodhipur"],
+answer:"C. Noneur"
+},
+{
+q:"Since which year has Bhojpuri folk singer Bharat Singh Bharti been continuously associated with Akashvani?",
+type:"single",
+options:["A. 1954","B. 1962","C. 1970","D. 1936"],
+answer:"B. 1962"
+},
+{
+q:"In the context of Bhojpuri musical history, Bharat Singh Bharti is highly regarded for his experimental work in which specific traditional singing style?",
+type:"single",
+options:["A. Dugola","B. Purbi","C. Kajri","D. Fagua"],
+answer:"B. Purbi"
+},
+{
+q:"Dr. Gopalji Trivedi, who received the Padma Shri in Science and Engineering, is the former Vice-Chancellor of which institution?",
+type:"single",
+options:["A. Patna University","B. Dr. Rajendra Prasad Central Agricultural University","C. Nalanda University","D. Bihar Agricultural University, Sabour"],
+answer:"B. Dr. Rajendra Prasad Central Agricultural University"
+},
+{
+q:"Dr. Gopalji Trivedi played a crucial role in enhancing the cultivation and technology of which two major crops?",
+type:"single",
+options:["A. Paddy and Wheat","B. Litchi and Maize","C. Makhana and Sugarcane","D. Potato and Mustard"],
+answer:"B. Litchi and Maize"
+},
+{
+q:"What is the name of the organisation established by Dr. Gopalji Trivedi to guide rural populations in multi-cropping and modern agricultural techniques?",
+type:"single",
+options:["A. Suraangan","B. BUIDCO","C. Bihar Aqua Culture Based Agriculture (BABA)","D. Gyan Bharatam"],
+answer:"C. Bihar Aqua Culture Based Agriculture (BABA)"
+},
+{
+q:"Late Vishwa Bandhu spent nearly seven decades serving the arts and was highly instrumental in mainstreaming which regional folk dance style of Bihar?",
+type:"single",
+options:["A. Jat-Jatin","B. Jhijhiya","C. Domkach","D. Bideshiya"],
+answer:"C. Domkach"
+},
+{
+q:"Late Vishwa Bandhu served for a long period in which cultural institution dedicated to art and culture?",
+type:"single",
+options:["A. Bihar Hindi Sahitya Sammelan","B. Suraangan","C. BABA","D. Sangeet Natak Akademi"],
+answer:"B. Suraangan"
+},
+{
+q:"Which prestigious national honour was given to Late Vishwa Bandhu by the Sangeet Natak Akademi?",
+type:"single",
+options:["A. Kalidas Samman","B. Tagore Akademi Puraskar","C. Sangeet Natak Fellowship","D. Padmapani Award"],
+answer:"B. Tagore Akademi Puraskar"
+},
+{
+q:"Which movie won the Best Film award at the 98th Oscars 2026?",
+type:"single",
+options:["A. Anora","B. One Battle After Another","C. The Brutalist","D. Sinners"],
+answer:"B. One Battle After Another"
+},
+{
+q:"Who won the Best Film award at the 97th Academy Awards 2025?",
+type:"single",
+options:["A. One Battle After Another","B. Anora","C. Hamnet","D. 12th Fail"],
+answer:"B. Anora"
+},
+{
+q:"Who was named Best Director at the 98th Oscars 2026?",
+type:"single",
+options:["A. Sean Baker","B. Paul Thomas Anderson","C. Aditya Dhar","D. Sudipto Sen"],
+answer:"B. Paul Thomas Anderson"
+},
+{
+q:"Sean Baker won the Best Director award at the 97th Academy Awards for which movie?",
+type:"single",
+options:["A. The Brutalist","B. Anora","C. Sinners","D. Hamnet"],
+answer:"B. Anora"
+},
+{
+q:"Michael B. Jordan won the Best Actor award at the 98th Oscars 2026 for his performance in:",
+type:"single",
+options:["A. The Brutalist","B. Sinners","C. Hamnet","D. The Secret Agent"],
+answer:"B. Sinners"
+},
+{
+q:"Who won the Best Actor award at the 97th Academy Awards 2025 for The Brutalist?",
+type:"single",
+options:["A. Michael B. Jordan","B. Adrien Brody","C. Wagner Moura","D. Robert Aramayo"],
+answer:"B. Adrien Brody"
+},
+{
+q:"Who was crowned Best Actress at the 98th Oscars 2026?",
+type:"single",
+options:["A. Mikey Madison","B. Jessie Buckley","C. Nitanshi Goyal","D. Yami Gautam Dhar"],
+answer:"B. Jessie Buckley"
+},
+{
+q:"Mikey Madison secured the Best Actress award at the 97th Academy Awards 2025 for which film?",
+type:"single",
+options:["A. Anora","B. Hamnet","C. Laapataa Ladies","D. Flesh"],
+answer:"A. Anora"
+},
+{
+q:"Which film won the Best Film (Drama) title at the 83rd Golden Globes 2026?",
+type:"single",
+options:["A. One Battle After Another","B. Hamnet","C. The Secret Agent","D. Homebound"],
+answer:"B. Hamnet"
+},
+{
+q:"Which film claimed the Best Film trophy at the 79th BAFTA Awards 2026?",
+type:"single",
+options:["A. Hamnet","B. One Battle After Another","C. Anora","D. Dhurandhar"],
+answer:"B. One Battle After Another"
+},
+{
+q:"Wagner Moura won the Best Actor award at the 83rd Golden Globes 2026 for his role in:",
+type:"single",
+options:["A. The Brutalist","B. The Secret Agent","C. Hamnet","D. Dhurandhar"],
+answer:"B. The Secret Agent"
+},
+{
+q:"Who won the Best Actor award at the 79th BAFTA Awards 2026?",
+type:"single",
+options:["A. Wagner Moura","B. Robert Aramayo","C. Adrien Brody","D. Kartik Aaryan"],
+answer:"B. Robert Aramayo"
+},
+{
+q:"Jessie Buckley won the Best Actress award at which of the following events in 2026?",
+type:"single",
+options:["A. 83rd Golden Globes only","B. 79th BAFTA Awards only","C. Both 83rd Golden Globes and 79th BAFTA Awards","D. 97th Academy Awards"],
+answer:"C. Both 83rd Golden Globes and 79th BAFTA Awards"
+},
+{
+q:"Who won the Best Director award at both the 83rd Golden Globes 2026 and the 79th BAFTA Awards 2026?",
+type:"single",
+options:["A. Sean Baker","B. Paul Thomas Anderson","C. Aditya Dhar","D. Kiran Rao"],
+answer:"B. Paul Thomas Anderson"
+},
+{
+q:"Which Manipuri language film, directed by Lakshmipriya Devi, won the Best Children's and Family Film Award at the 79th BAFTA Film Awards 2026?",
+type:"single",
+options:["A. Bakri","B. Boong","C. The Wild Call","D. Haq"],
+answer:"B. Boong"
+}
+];
+
+function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
+
+const questions = shuffleArray([...masterQuestions]);
+
+document.querySelector('h1').innerText = `Current Affairs VVIP Test (${questions.length} Questions)`;
+
+const quizForm = document.getElementById("quizForm");
+
+questions.forEach((qObj, index) => {
+    const qDiv = document.createElement("div");
+    qDiv.className = "question";
+    
+    const qText = document.createElement("p");
+    qText.innerText = `${index + 1}. ${qObj.q}`;
+    qDiv.appendChild(qText);
+    
+    const optionsDiv = document.createElement("div");
+    optionsDiv.className = "options";
+    
+    qObj.options.forEach(option => {
+        const label = document.createElement("label");
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = `question_${index}`;
+        radio.value = option;
+        
+        // Instant check handler on click trigger setup
+        radio.addEventListener("change", function() {
+            checkInstantAnswer(index, this.value, qObj.answer);
+        });
+        
+        label.appendChild(radio);
+        label.appendChild(document.createTextNode(" " + option));
+        optionsDiv.appendChild(label);
+    });
+    
+    qDiv.appendChild(optionsDiv);
+    
+    const feedbackDiv = document.createElement("div");
+    feedbackDiv.className = "instant-feedback";
+    feedbackDiv.id = `feedback_${index}`;
+    qDiv.appendChild(feedbackDiv);
+    
+    quizForm.appendChild(qDiv);
+});
+
+// Instant evaluation system on direct interaction
+function checkInstantAnswer(questionIndex, selectedValue, correctValue) {
+    const feedbackDiv = document.getElementById(`feedback_${questionIndex}`);
+    if (selectedValue === correctValue) {
+        feedbackDiv.innerHTML = `<span class="correct">✓ Correct!</span>`;
+    } else {
+        feedbackDiv.innerHTML = `<span class="wrong">✗ Wrong! Correct answer: ${correctValue}</span>`;
+    }
+}
+
+function submitQuiz() {
+    let score = 0;
+    
+    questions.forEach((qObj, index) => {
+        const selected = document.querySelector(`input[name="question_${index}"]:checked`);
+        const feedbackDiv = document.getElementById(`feedback_${index}`);
+        
+        if (selected) {
+            if (selected.value === qObj.answer) {
+                score++;
+            }
+        } else {
+            feedbackDiv.innerHTML = `<span class="wrong">✗ Unanswered! Correct answer: ${qObj.answer}</span>`;
+        }
+    });
+    
+    const resultDiv = document.getElementById("result");
+    resultDiv.style.display = "block";
+    resultDiv.innerHTML = `<h3>Final Score: You scored ${score} out of ${questions.length}</h3>`;
+    
+    if (score === questions.length) {
+        confetti();
+    }
+    
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
